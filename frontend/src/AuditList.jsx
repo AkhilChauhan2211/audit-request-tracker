@@ -60,6 +60,7 @@ export default function AuditList() {
           </select>
         </label>
       </div>
+      <p><a href={`/api/audits/export${query.status ? `?status=${query.status}` : ''}`} download>Export CSV</a></p>
       {actionError && <p className="error" role="alert">{actionError}</p>}
       {error ? (
         <p className="error" role="alert">{error} <button onClick={() => update({})}>Retry</button></p>

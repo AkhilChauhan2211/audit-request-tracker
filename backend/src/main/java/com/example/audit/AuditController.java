@@ -28,6 +28,21 @@ public class AuditController {
         return new PageBody(r.getContent(), r.getNumber(), r.getSize(), r.getTotalElements(), r.getTotalPages());
     }
 
+    @GetMapping(value = "/export", produces = "text/csv")
+    public org.springframework.http.ResponseEntity<String> export(@RequestParam(required = false) Status status) {
+        StringBuilder csv = new StringBuilder("id,url,status,createdAt,updatedAt,resultSummary\r\n");
+        for (AuditRequest a : service.export(status)) {
+            csv.append(a.getId()).append(',').append(quote(a.getUrl())).append(',').append(a.getStatus()).append(',')
+               .append(a.getCreatedAt()).append(',').append(a.getUpdatedAt()).append(',')
+               .append(quote(a.getResultSummary())).append("\r\n");
+        }
+        return org.springframework.http.ResponseEntity.ok()
+                .header("Content-Disposition", "attachment; filename=\"audits.csv\"")
+                .body(csv.toString());
+    }
+
+    private static String quote(String value) { return "\"" + value.replace("\"", "\"\"") + "\""; }
+
     @GetMapping("/{id}")
     public AuditRequest get(@PathVariable Long id) { return service.get(id); }
 

@@ -46,4 +46,10 @@ interface so a real auditor can replace it without changing the controller.
 - URLs are limited to 700 characters so MySQL can index them. MySQL's default collation also treats paths
   differing only by case as duplicates.
 - `ddl-auto=update` keeps setup short; production would use migrations.
-- No authentication, Swagger, Docker, CI or CSV export.
+- No authentication (JWT was left out).
+
+## Extras
+- Swagger UI: http://localhost:8080/swagger-ui.html
+- CSV export of the filtered list: `GET /api/audits/export?status=PENDING`
+- Docker (backend and MySQL): `DB_PASSWORD=choose_one docker compose up --build`
+- GitHub Actions runs the backend tests on every push.

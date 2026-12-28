@@ -52,6 +52,14 @@ class AuditApiTest {
     @Test void rejectsInvalidTransition() throws Exception {
         move(seed(), "COMPLETED").andExpect(status().isConflict());
     }
+    @Test void exportsOnlyFilteredRowsAsCsv() throws Exception {
+        seed();
+        mvc.perform(get("/api/audits/export?status=PENDING"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("https://seed.test")));
+        mvc.perform(get("/api/audits/export?status=FAILED"))
+                .andExpect(content().string("id,url,status,createdAt,updatedAt,resultSummary\r\n"));
+    }
     @Test void emptyListReturnsZeroItems() throws Exception {
         mvc.perform(get("/api/audits")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.items").isEmpty())

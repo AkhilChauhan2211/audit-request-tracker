@@ -35,6 +35,11 @@ public class AuditService {
         return status == null ? repository.findAll(pageable) : repository.findByStatus(status, pageable);
     }
 
+    public List<AuditRequest> export(Status status) {
+        Sort order = Sort.by(Sort.Direction.DESC, "createdAt");
+        return status == null ? repository.findAll(order) : repository.findByStatus(status, order);
+    }
+
     public AuditRequest get(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Audit request not found", Map.of()));
