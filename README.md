@@ -51,5 +51,4 @@ interface so a real auditor can replace it without changing the controller.
 ## Extras
 - Swagger UI: http://localhost:8080/swagger-ui.html
 - CSV export of the filtered list: `GET /api/audits/export?status=PENDING`
-- Docker (backend and MySQL): `DB_PASSWORD=choose_one docker compose up --build`
 - GitHub Actions runs the backend tests on every push.
